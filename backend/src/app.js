@@ -17,6 +17,10 @@ app.get('/', (req, res) => {
 const categoryRoutes = require('./routes/category.routes');
 app.use('/api', categoryRoutes);
 
+const productRoutes = require('./routes/product.routes');
+app.use('/api', productRoutes);
+
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
