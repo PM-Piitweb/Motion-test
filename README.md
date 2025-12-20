@@ -30,7 +30,7 @@ cd <project-folder>
 2\. ติดตั้ง Frontend Dependencies
 ---------------------------------
 npm install
-# หรือ
+หรือ
 yarn install
 
 
@@ -64,7 +64,7 @@ MONGO_URI=mongodb+srv://
 
 3.  รัน backend:
 npm run dev
-# หรือ
+หรือ
 node server.js
 
 Backend endpoints ที่ต้องมี:
@@ -92,7 +92,7 @@ export default api
 
 2.  รัน frontend:
 npm run dev
-# หรือ
+หรือ
 yarn dev
 
 3.  เปิดแอปในเบราว์เซอร์:
