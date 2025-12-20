@@ -1,6 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import api from '../services/api'
+
+// router
+const router = useRouter()
 
 // state
 const products = ref([])
@@ -29,26 +33,26 @@ const fetchProducts = async () => {
   products.value = res.data.data
 }
 
+// validation
 const validateProduct = () => {
   const missing = []
-  if (!formProduct.value.name) missing.push('ชื่อสินค้า')
+  if (!formProduct.value.name) missing.push('Product Name')
   
-  // price ให้ถือว่า 0 valid
   if (formProduct.value.price === '' || formProduct.value.price === null || formProduct.value.price === undefined) {
-    missing.push('ราคาสินค้า')
+    missing.push('Price')
   }
   
-  if (!formProduct.value.categoryId) missing.push('หมวดหมู่สินค้า')
+  if (!formProduct.value.categoryId) missing.push('Category')
 
   if (missing.length > 0) {
-    alertMessage.value = `กรุณากรอกข้อมูล ${missing.join(' , ')}`
+    alertMessage.value = `Please fill in: ${missing.join(', ')}`
     showAlert.value = true
     return false
   }
   return true
 }
 
-
+// save product
 const saveProduct = async () => {
   if (!validateProduct()) return
 
@@ -63,10 +67,9 @@ const saveProduct = async () => {
   fetchProducts()
 }
 
-
 // delete product
 const deleteProduct = async (id) => {
-  if (confirm('ลบจริงหรือไม่?')) {
+  if (confirm('Are you sure you want to delete this product?')) {
     await api.delete(`/product/${id}`)
     fetchProducts()
   }
@@ -78,10 +81,10 @@ const editProduct = (product) => {
   isEditing.value = true
 }
 
-// category CRUD inside modal
+// category CRUD
 const addCategory = async () => {
   if (!newCategory.value) {
-    alertMessage.value = 'กรุณากรอกข้อมูล ชื่อหมวดหมู่สินค้า'
+    alertMessage.value = 'Please enter a category name'
     showAlert.value = true
     return
   }
@@ -90,13 +93,15 @@ const addCategory = async () => {
   fetchCategories()
 }
 
-
 const deleteCategory = async (id) => {
-  if (confirm('ลบจริงหรือไม่?')) {
+  if (confirm('Are you sure you want to delete this category?')) {
     await api.delete(`/category/${id}`)
     fetchCategories()
   }
 }
+
+// back button
+const goBack = () => router.back()
 
 onMounted(() => {
   fetchCategories()
@@ -105,71 +110,101 @@ onMounted(() => {
 </script>
 
 <template>
-  <h2>Product CRUD</h2>
+  <div class="p-4 md:p-8 space-y-6">
 
-  <!-- Product Form -->
-  <div class="border p-4 mb-6">
-    <input v-model="formProduct.name" placeholder="Name" class="border p-1 mr-2"/>
-    <input type="number" v-model="formProduct.price" placeholder="Price" class="border p-1 mr-2"/>
-    <select v-model="formProduct.categoryId" class="border p-1 mr-2">
-      <option value="">Select Category</option>
-      <option v-for="cat in categories" :key="cat._id" :value="cat._id">{{ cat.name }}</option>
-    </select>
-    <button @click="saveProduct" class="bg-blue-500 text-white p-1">{{ isEditing ? 'Update' : 'Add' }} Product</button>
-    <button v-if="isEditing" @click="() => { isEditing=false; formProduct={_id:'',name:'',price:0,categoryId:''} }" class="bg-gray-400 text-white p-1 ml-2">Cancel</button>
+    <!-- Page Title -->
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Product Management</h1>
 
-    <!-- Open Modal Button -->
-    <button @click="showCategoryModal = true" class="bg-green-500 text-white p-1 ml-2">+ Category</button>
-  </div>
-
-  <!-- Product List -->
-  <ul class="mb-6">
-    <li v-for="prod in products" :key="prod._id" class="border p-2 mb-1">
-      {{ prod.name }} - {{ prod.price }} - {{ prod.categoryId?.name || prod.categoryId }}
-      <button @click="editProduct(prod)" class="bg-yellow-500 text-white p-1 ml-2">Edit</button>
-      <button @click="deleteProduct(prod._id)" class="bg-red-500 text-white p-1 ml-2">Delete</button>
-    </li>
-  </ul>
-
-  <!-- Category Modal -->
-  <div v-if="showCategoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
-    <div class="bg-white p-4 rounded w-96">
-      <h3 class="mb-2">Manage Categories</h3>
-      <input v-model="newCategory" placeholder="New Category" class="border p-1 mr-2"/>
-      <button @click="addCategory" class="bg-blue-500 text-white p-1">Add</button>
-      <ul class="mt-2">
-        <li v-for="cat in categories" :key="cat._id" class="flex justify-between border p-1 mb-1">
-          {{ cat.name }}
-          <button @click="deleteCategory(cat._id)" class="bg-red-500 text-white p-1">Delete</button>
-        </li>
-      </ul>
-      <button @click="showCategoryModal = false" class="bg-gray-400 text-white p-1 mt-2">Close</button>
-    </div>
-  </div>
-
-  <!-- Alert Modal -->
-<transition name="fade">
-  <div v-if="showAlert" class="fixed inset-0 flex items-center justify-center z-50">
-    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
-    <div class="bg-white rounded-lg p-6 shadow-lg z-10 w-96">
-      <div class="flex items-center">
-        <svg class="w-6 h-6 text-red-500 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-        <h3 class="text-red-600 font-bold">ข้อผิดพลาด</h3>
-        <button @click="showAlert=false" class="ml-auto text-gray-400 hover:text-gray-600">&times;</button>
-      </div>
-      <p class="mt-2 text-sm text-gray-700">{{ alertMessage }}</p>
-      <div class="mt-4 text-right">
-        <button @click="showAlert=false" class="bg-red-500 text-white px-4 py-1 rounded hover:bg-red-600">ปิด</button>
+    <!-- Product Form -->
+    <div class="bg-white p-4 rounded shadow flex flex-col md:flex-row gap-3 items-start md:items-center flex-wrap">
+      <input v-model="formProduct.name" placeholder="Product Name" class="border rounded-md p-2 flex-1"/>
+      <input type="number" v-model="formProduct.price" placeholder="Price" class="border rounded-md p-2 flex-1"/>
+      <select v-model="formProduct.categoryId" class="border rounded-md p-2 flex-1">
+        <option value="">Select Category</option>
+        <option v-for="cat in categories" :key="cat._id" :value="cat._id">{{ cat.name }}</option>
+      </select>
+      <div class="flex gap-2 flex-wrap">
+        <button @click="saveProduct" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+          {{ isEditing ? 'Update' : 'Add' }} Product
+        </button>
+        <button v-if="isEditing" @click="() => { isEditing=false; formProduct={_id:'',name:'',price:'0',categoryId:''} }"
+                class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded">Cancel</button>
+        <button @click="showCategoryModal = true" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">
+          + Category
+        </button>
       </div>
     </div>
-  </div>
-</transition>
 
+    <!-- Products List -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white rounded shadow">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="text-left p-2">Name</th>
+            <th class="text-left p-2">Price</th>
+            <th class="text-left p-2">Category</th>
+            <th class="text-center p-2">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="prod in products" :key="prod._id" class="border-b hover:bg-gray-50">
+            <td class="p-2">{{ prod.name }}</td>
+            <td class="p-2">{{ prod.price }}</td>
+            <td class="p-2">{{ prod.categoryId?.name || prod.categoryId }}</td>
+            <td class="p-2 text-center flex gap-2 justify-center">
+              <button @click="editProduct(prod)" class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded">Edit</button>
+              <button @click="deleteProduct(prod._id)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">Delete</button>
+            </td>
+          </tr>
+          <tr v-if="products.length === 0">
+            <td colspan="4" class="text-center p-4 text-gray-500">No products available</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category Modal -->
+    <div v-if="showCategoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
+      <div class="bg-white p-6 rounded-lg w-full max-w-md shadow-lg">
+        <h3 class="text-xl font-semibold mb-4">Manage Categories</h3>
+        <div class="flex gap-2 mb-4">
+          <input v-model="newCategory" placeholder="New Category" class="border rounded-md p-2 flex-1"/>
+          <button @click="addCategory" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Add</button>
+        </div>
+        <ul class="max-h-64 overflow-y-auto">
+          <li v-for="cat in categories" :key="cat._id" class="flex justify-between items-center border-b p-2">
+            <span>{{ cat.name }}</span>
+            <button @click="deleteCategory(cat._id)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">Delete</button>
+          </li>
+        </ul>
+        <button @click="showCategoryModal=false" class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded mt-4 w-full">Close</button>
+      </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <transition name="fade">
+      <div v-if="showAlert" class="fixed inset-0 flex items-center justify-center z-50 p-4">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="bg-white rounded-lg p-6 shadow-lg z-10 w-full max-w-md">
+          <div class="flex items-center mb-2">
+            <svg class="w-6 h-6 text-red-500 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <h3 class="text-red-600 font-bold">Error</h3>
+            <button @click="showAlert=false" class="ml-auto text-gray-400 hover:text-gray-600">&times;</button>
+          </div>
+          <p class="text-gray-700">{{ alertMessage }}</p>
+          <div class="mt-4 text-right">
+            <button @click="showAlert=false" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Close</button>
+          </div>
+        </div>
+      </div>
+    </transition>
+  </div>
 </template>
 
 <style>
+/* fade transition for alert */
 .fade-enter-active, .fade-leave-active {
   transition: opacity 0.3s ease;
 }
@@ -177,4 +212,3 @@ onMounted(() => {
   opacity: 0;
 }
 </style>
-
