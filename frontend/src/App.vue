@@ -1,23 +1,19 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import api from './services/api'
-import CategoryList from './components/CategoryList.vue'
-import ProductList from './components/ProductList.vue'
+import { ref } from 'vue'
+import CategoryView from './views/CategoryView.vue'
+import ProductView from './views/ProductView.vue'
 
-const categories = ref([])
-
-onMounted(async () => {
-  try {
-    const res = await api.get('/categories') // <-- แก้ตรงนี้
-    categories.value = res.data.data
-  } catch (err) {
-    console.error(err)
-  }
-})
+const activeMenu = ref('category')
 </script>
 
 <template>
-  <h1>Demo Product Management</h1>
-  <CategoryList />
-  <ProductList />
+  <div>
+    <nav class="mb-4">
+      <button @click="activeMenu='category'" :class="activeMenu==='category'?'font-bold':''">Category</button>
+      <button @click="activeMenu='product'" :class="activeMenu==='product'?'font-bold':''">Product</button>
+    </nav>
+
+    <CategoryView v-if="activeMenu==='category'" />
+    <ProductView v-if="activeMenu==='product'" />
+  </div>
 </template>
