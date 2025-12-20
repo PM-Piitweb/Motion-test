@@ -67,10 +67,22 @@ npm install
 2.  สร้างไฟล์ .env สำหรับ backend:
 ```
 PORT=3000
-MONGO_URI=mongodb+srv://____________
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxx.mongodb.net/mydb
 ```
+* ใช้ MongoDB Atlas
+* ต้องสร้าง cluster เอง
+* ต้อง whitelist IP
 
-3.  รัน backend:
+3. ขั้นตอน Setup Database (ภาษาคน)
+ตัวอย่าง:
+* Create MongoDB Atlas account
+* Create a new cluster
+* Create database user
+* Whitelist IP (0.0.0.0/0 for testing)
+* Copy connection string to .env
+
+
+4.  รัน backend:
 ```
 npm run dev
 หรือ
