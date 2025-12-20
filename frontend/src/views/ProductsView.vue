@@ -46,26 +46,41 @@ const goToDetail = (id) => {
 </script>
 
 <template>
-  <h1>สินค้าทั้งหมด</h1>
-  
-  <div class="mb-4 flex gap-2">
-    <input v-model="searchQuery" placeholder="ค้นหาสินค้า" class="border p-1" />
-    <select v-model="selectedCategory" class="border p-1">
-      <option value="">All Categories</option>
-      <option v-for="cat in categories" :key="cat._id" :value="cat._id">{{ cat.name }}</option>
-    </select>
-  </div>
+  <div class="p-4 md:p-8 space-y-6">
 
-  <div class="grid grid-cols-3 gap-4">
-    <div
-      v-for="prod in filteredProducts"
-      :key="prod._id"
-      class="border p-2 cursor-pointer hover:bg-gray-100"
-      @click="goToDetail(prod._id)"
-    >
-      <h3 class="font-bold">{{ prod.name }}</h3>
-      <p>{{ prod.price }} ฿</p>
-      <p>{{ prod.categoryId.name }}</p>
+    <!-- Page Title -->
+    <h1 class="text-3xl font-bold text-gray-800">All Products</h1>
+
+    <!-- Filters -->
+    <div class="flex flex-col md:flex-row gap-3 md:items-center">
+      <input
+        v-model="searchQuery"
+        type="text"
+        placeholder="Search products..."
+        class="border rounded-md p-2 flex-1 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+      <select
+        v-model="selectedCategory"
+        class="border rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      >
+        <option value="">All Categories</option>
+        <option v-for="cat in categories" :key="cat._id" :value="cat._id">{{ cat.name }}</option>
+      </select>
     </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        v-for="prod in filteredProducts"
+        :key="prod._id"
+        class="bg-white border rounded-lg shadow hover:shadow-lg transition cursor-pointer flex flex-col h-full p-4"
+        @click="goToDetail(prod._id)"
+      >
+        <h3 class="font-semibold text-lg mb-2 text-gray-800">{{ prod.name }}</h3>
+        <p class="text-gray-600 mb-2">{{ prod.price }} ฿</p>
+        <p class="text-sm text-gray-500 mt-auto">{{ prod.categoryId?.name || 'No Category' }}</p>
+      </div>
+    </div>
+
   </div>
 </template>

@@ -46,7 +46,7 @@ const goToCategory = (cat) => router.push(`/category/${cat._id}`)
 <template>
   <div class="space-y-12 px-4 md:px-8">
 
-    <!-- Section 1: Banner -->
+    <!-- Banner -->
     <section class="w-full h-96">
       <Swiper
         :modules="[Autoplay, Pagination]"
@@ -62,7 +62,8 @@ const goToCategory = (cat) => router.push(`/category/${cat._id}`)
       </Swiper>
     </section>
 
-   <section v-if="products.length">
+    <!-- Products -->
+    <section v-if="products.length">
       <h2 class="text-xl font-bold mb-4">Products</h2>
       <Swiper
         :key="products.length"          
@@ -73,20 +74,25 @@ const goToCategory = (cat) => router.push(`/category/${cat._id}`)
         :autoplay="{ delay: 2000, disableOnInteraction: false }"
         :speed="1200"
         class="pb-4"
+        :breakpoints="{
+          0: { slidesPerView: 2 },
+          640: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 }
+        }"
       >
-        <SwiperSlide v-for="prod in products" :key="prod._id">
+        <SwiperSlide v-for="prod in products" :key="prod._id" >
           <div
-            class="bg-white border p-4 rounded shadow hover:shadow-xl transition cursor-pointer"
+            class="bg-white border p-4 rounded shadow hover:shadow-xl transition cursor-pointer flex flex-col h-full"
             @click="goToProduct(prod)"
           >
-            <h3 class="font-semibold">{{ prod.name }}</h3>
-            <p class="text-gray-600">{{ prod.price }} ฿ | {{ prod.categoryId?.name || 'No Category' }}</p>
+            <h3 class="font-semibold mb-2">{{ prod.name }}</h3>
+            <p class="text-gray-600 mt-auto">{{ prod.price }} ฿ | {{ prod.categoryId?.name || 'No Category' }}</p>
           </div>
         </SwiperSlide>
       </Swiper>
     </section>
 
-   
+    <!-- Categories -->
     <section v-if="categories.length">
       <h2 class="text-xl font-bold mb-4">Categories</h2>
       <Swiper
@@ -98,14 +104,19 @@ const goToCategory = (cat) => router.push(`/category/${cat._id}`)
         :autoplay="{ delay: 2000, disableOnInteraction: false }"
         :speed="1200"
         class="pb-4"
+        :breakpoints="{
+          0: { slidesPerView: 2 },
+          640: { slidesPerView: 3 },
+          1024: { slidesPerView: 4 }
+        }"
       >
         <SwiperSlide v-for="cat in categories" :key="cat._id">
           <div
-            class="bg-white border p-4 rounded shadow hover:shadow-xl transition text-center cursor-pointer"
+            class="bg-white border p-4 rounded shadow hover:shadow-xl transition text-center cursor-pointer flex flex-col h-full justify-between"
             @click="goToCategory(cat)"
           >
-            <h3 class="font-semibold">{{ cat.name }}</h3>
-            <p class="text-sm text-gray-500">{{ cat.productCount }} products</p>
+            <h3 class="font-semibold mb-2">{{ cat.name }}</h3>
+            <p class="text-sm text-gray-500 mt-auto">{{ cat.productCount }} products</p>
           </div>
         </SwiperSlide>
       </Swiper>
