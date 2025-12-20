@@ -111,3 +111,32 @@ exports.deleteProduct = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// GET /products
+exports.getProducts = async (req, res) => {
+  try {
+    const { q } = req.query;
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+
+    const filter = q
+      ? { name: { $regex: q, $options: 'i' } }
+      : {};
+
+    const products = await Product.find(filter)
+      .populate('categoryId', 'name')
+      .skip(skip)
+      .limit(limit)
+      .sort({ createdAt: -1 });
+
+    const total = await Product.countDocuments(filter);
+
+    res.json({
+      data: products,
+      pagination: { total, page, limit },
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

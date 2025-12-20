@@ -104,3 +104,31 @@ exports.deleteCategory = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// GET /categories
+exports.getCategories = async (req, res) => {
+  try {
+    const { q } = req.query;
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+
+    const filter = q
+      ? { name: { $regex: q, $options: 'i' } }
+      : {};
+
+    const categories = await Category.find(filter)
+      .skip(skip)
+      .limit(limit)
+      .sort({ createdAt: -1 });
+
+    const total = await Category.countDocuments(filter);
+
+    res.json({
+      data: categories,
+      pagination: { total, page, limit },
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
