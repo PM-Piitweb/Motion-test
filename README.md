@@ -45,16 +45,7 @@ yarn install
 *   tailwindcss
 *   swiper
 
-3\. ตัวแปรสภาพแวดล้อม (Environment Variables)
----------------------------------------------
-
-สร้างไฟล์ .env ในโฟลเดอร์ root:
-```
-VITE_API_BASE_URL=http://localhost:5000/api
-```
-> ปรับ URL ถ้า backend รันบนพอร์ตอื่น
-
-4\. ตั้งค่า Backend
+3\. ตั้งค่า Backend
 -------------------
 ถ้า backend มีอยู่ด้วย:
 
@@ -64,7 +55,7 @@ cd backend
 npm install
 ```
 
-2.  สร้างไฟล์ .env สำหรับ backend:
+2.  สร้างไฟล์ .env สำหรับ folder /backend:
 ```
 PORT=3000
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxx.mongodb.net/mydb
@@ -73,7 +64,7 @@ MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxx.mongodb.net/mydb
 * ต้องสร้าง cluster เอง
 * ต้อง whitelist IP
 
-3. ขั้นตอน Setup Database (ภาษาคน)
+3. ขั้นตอน Setup Database
 ตัวอย่าง:
 * Create MongoDB Atlas account
 * Create a new cluster
@@ -108,9 +99,14 @@ Backend endpoints ที่ต้องมี:
 1.  กำหนด API ใน src/services/api.js:
 ```
 import axios from 'axios'
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL
+  baseURL: 'http://localhost:3000/api',
+  headers: {
+    'Content-Type': 'application/json'
+  }
 })
+
 export default api
 ```
 
@@ -140,3 +136,4 @@ http://localhost:5173
 *   ตรวจสอบให้ MongoDB รันอยู่
 *   หากรัน frontend และ backend แยกกัน ต้องเปิด CORS ใน backend
 *   ใช้ TailwindCSS หากแก้ไขสไตล์ ต้อง rebuild frontend
+*   ควรเพิ่มข้อมูลในหน้า Table หรือ Create Products เพื่อให้หน้าอื่นๆแสดงข้อมูลได้อย่างถูกต้องครบถ้วนครับ
