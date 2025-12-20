@@ -49,7 +49,7 @@ const goToDetail = (id) => {
   <div class="p-4 md:p-8 space-y-6">
 
     <!-- Page Title -->
-    <h1 class="text-3xl font-bold text-gray-800">All Products</h1>
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-800">All Products</h1>
 
     <!-- Filters -->
     <div class="flex flex-col md:flex-row gap-3 md:items-center">
@@ -69,18 +69,24 @@ const goToDetail = (id) => {
     </div>
 
     <!-- Products Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div
+    <div v-if="filteredProducts.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div
         v-for="prod in filteredProducts"
         :key="prod._id"
         class="bg-white border rounded-lg shadow hover:shadow-lg transition cursor-pointer flex flex-col h-full p-4"
         @click="goToDetail(prod._id)"
-      >
+    >
         <h3 class="font-semibold text-lg mb-2 text-gray-800">{{ prod.name }}</h3>
         <p class="text-gray-600 mb-2">{{ prod.price }} ฿</p>
         <p class="text-sm text-gray-500 mt-auto">{{ prod.categoryId?.name || 'No Category' }}</p>
-      </div>
     </div>
+    </div>
+
+    <!-- No Products Message -->
+     <div v-else class="text-center text-gray-500 mt-6">
+      No products found.
+    </div>
+
 
   </div>
 </template>

@@ -26,12 +26,11 @@ const goBack = () => router.back()
 <template>
   <div class="p-4 md:p-8">
 
-    <!-- Back button -->
+     <!-- Back Button -->
     <button
       @click="goBack"
-      class="flex items-center gap-2 text-gray-700 hover:text-gray-900 mb-4"
+      class="flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium"
     >
-      <!-- ใช้ไอคอนลูกศร <- -->
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
            viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
