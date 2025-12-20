@@ -60,7 +60,7 @@ npm install
 
 2.  สร้างไฟล์ .env สำหรับ backend:
 PORT=3000
-MONGO_URI=mongodb+srv://
+MONGO_URI=mongodb+srv://____________
 
 3.  รัน backend:
 npm run dev
