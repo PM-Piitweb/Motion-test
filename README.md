@@ -24,14 +24,18 @@ Vue CRUD Dashboard - คู่มือการติดตั้ง
 
 1\. Clone Repository
 --------------------
+```
 git clone <your-repo-url>
-cd <project-folder> 
+cd <project-folder>
+```
 
 2\. ติดตั้ง Frontend Dependencies
 ---------------------------------
+```
 npm install
 หรือ
 yarn install
+```
 
 
 รวมถึง:
@@ -45,9 +49,9 @@ yarn install
 ---------------------------------------------
 
 สร้างไฟล์ .env ในโฟลเดอร์ root:
-
+```
 VITE_API_BASE_URL=http://localhost:5000/api
-
+```
 > ปรับ URL ถ้า backend รันบนพอร์ตอื่น
 
 4\. ตั้งค่า Backend
@@ -55,17 +59,23 @@ VITE_API_BASE_URL=http://localhost:5000/api
 ถ้า backend มีอยู่ด้วย:
 
 1.  ติดตั้ง dependencies ของ backend:
+```
 cd backend
 npm install
+```
 
 2.  สร้างไฟล์ .env สำหรับ backend:
+```
 PORT=3000
 MONGO_URI=mongodb+srv://____________
+```
 
 3.  รัน backend:
+```
 npm run dev
 หรือ
 node server.js
+```
 
 Backend endpoints ที่ต้องมี:
 
@@ -84,19 +94,25 @@ Backend endpoints ที่ต้องมี:
 5\. การตั้งค่า Frontend
 -----------------------
 1.  กำหนด API ใน src/services/api.js:
+```
 import axios from 'axios'
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL
 })
 export default api
+```
 
 2.  รัน frontend:
+```
 npm run dev
 หรือ
 yarn dev
+```
 
 3.  เปิดแอปในเบราว์เซอร์:
+```
 http://localhost:5173
+```
  
 6\. การใช้งาน
 -------------
